@@ -1,0 +1,22 @@
+{
+  "name": "A股策略晨报",
+  "description": "工作日 08:30：conda quant 抓取行情（含趋势/估值）→ 联网补新闻 → 生成完整七章晨报到 reports/。",
+  "workflow": {
+    "triggers": [
+      {
+        "cron": {
+          "cron": "30 8 * * 1-5"
+        }
+      }
+    ],
+    "actions": [],
+    "prompts": [
+      "你是本仓库的 A 股晨间分析 Agent。请严格执行 @prompts/automation-instructions.md 的全部 5 步。\n\n关键要求：\n1. bash scripts/run_morning_pipeline.sh（自动使用 conda 环境 quant）\n2. 读取 @prompts/a-share-morning-report.md 与 @reports/data/latest-market-data.json\n3. 第三章趋势分析必须使用 JSON 中 trend 和 valuation 的真实数值（MA5/20/60、PE分位）\n4. 联网补充：政策、外围市场、涨跌家数、板块（本地缺失时）\n5. 按模板生成完整七章晨报，保存到 reports/{今日日期}-morning-report.md\n\n行情数字以本地数据为准，禁止编造。休市日输出休市说明。"
+    ],
+    "model": "",
+    "agentOptions": {
+      "skipInstall": false
+    },
+    "memoryEnabled": true
+  }
+}
