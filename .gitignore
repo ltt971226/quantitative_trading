@@ -8,3 +8,9 @@ reports/data/*.json
 reports/data/*.md
 !reports/data/.gitkeep
 logs/*.log
+data/cache/
+data/backtest/
+data/mining/
+*.parquet
+.idea/
+.vscode/

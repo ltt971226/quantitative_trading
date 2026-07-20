@@ -18,9 +18,12 @@ if ! _conda_env_exists "$CONDA_BIN"; then
   "$CONDA_BIN" create -n "$CONDA_ENV" python=3.11 -y
 fi
 
-echo "在 conda 环境「$CONDA_ENV」中安装依赖…"
-"$CONDA_BIN" run -n "$CONDA_ENV" pip install -U pip
-"$CONDA_BIN" run -n "$CONDA_ENV" pip install -r requirements.txt
+echo "在 conda 环境「$CONDA_ENV」中安装依赖（清华 PyPI 源）…"
+PIP_MIRROR="https://pypi.tuna.tsinghua.edu.cn/simple"
+PIP_HOST="pypi.tuna.tsinghua.edu.cn"
+"$CONDA_BIN" run -n "$CONDA_ENV" pip install -U pip -i "$PIP_MIRROR" --trusted-host "$PIP_HOST"
+"$CONDA_BIN" run -n "$CONDA_ENV" pip install -r requirements.txt \
+  -i "$PIP_MIRROR" --trusted-host "$PIP_HOST" --default-timeout 120
 
 if [[ ! -f ".env" ]]; then
   cp .env.example .env
